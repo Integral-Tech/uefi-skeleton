@@ -19,3 +19,8 @@ make
 ```shell
 make qemu-run
 ```
+
+## References
+
+- [OSDev Wiki](https://wiki.osdev.org/GNU-EFI)
+
