@@ -29,20 +29,20 @@ override LDFLAGS := -shared \
                     -lgnuefi
 
 $(TARGET): $(SHARED_LIB)
-	objcopy -j .text \
-            -j .sdata \
-            -j .data \
-            -j .rodata \
-            -j .dynamic \
-            -j .dynsym \
-            -j .rel \
-            -j .rela \
-            -j .rel.* \
-            -j .rela.* \
-            -j .reloc \
-            --output-target efi-app-x86_64 \
-            --subsystem=10 \
-            $^ $@
+	$(OBJCOPY) -j .text \
+	           -j .sdata \
+	           -j .data \
+	           -j .rodata \
+	           -j .dynamic \
+	           -j .dynsym \
+	           -j .rel \
+	           -j .rela \
+	           -j .rel.* \
+	           -j .rela.* \
+	           -j .reloc \
+	           --output-target efi-app-x86_64 \
+	           --subsystem efi-app \
+	           $^ $@
 
 $(SHARED_LIB): $(OBJS)
 	$(LD) $^ $(CRT0) $(LDFLAGS) -o $@
