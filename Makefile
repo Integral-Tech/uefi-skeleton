@@ -40,7 +40,7 @@ $(TARGET): $(SHARED_LIB)
             -j .rel.* \
             -j .rela.* \
             -j .reloc \
-            --target efi-app-x86_64 \
+            --output-target efi-app-x86_64 \
             --subsystem=10 \
             $^ $@
 
